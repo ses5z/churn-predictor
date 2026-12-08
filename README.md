@@ -64,13 +64,15 @@ The three models are very close; the simple Logistic Regression is almost as goo
 
 ## Business impact
 
+> **Note:** the cost figures below are **illustrative assumptions**, not real company data. They show how a business would pick a threshold; plug in your own numbers with the sliders in the app.
+
 Assumptions (all adjustable with sliders in the app):
 
 - Losing a customer costs **3,000 TL**; a retention campaign costs **300 TL** per customer; it saves **40%** of the churners it reaches.
 - Cost of acting on a customer = campaign cost (+ remaining loss if churner); an unflagged churner costs the full 3,000 TL.
 
 The threshold with the lowest total cost on out-of-fold training predictions is **0.48**. On the test set this means campaigns for
-599 of 1,409 customers and an estimated saving of **≈ 183,900 TL** vs doing nothing.
+599 of 1,409 customers and an estimated saving of **≈ 183,900 TL** vs doing nothing *(under these illustrative assumptions)*.
 
 ## How to run
 
