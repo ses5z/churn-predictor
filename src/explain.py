@@ -1,4 +1,5 @@
 """Explainability: global importance, per-customer reasons, recommendations."""
+
 import pandas as pd
 from sklearn.inspection import permutation_importance
 
@@ -12,10 +13,12 @@ FIG = ROOT / "reports" / "figures"
 def global_importance(model, X_test, y_test, n_repeats: int = 10) -> pd.DataFrame:
     """Permutation importance: shuffle one column, see how much ROC-AUC drops.
     Big drop = the model relies on that column."""
-    r = permutation_importance(model, X_test[FEATURES], y_test, scoring="roc_auc",
-                               n_repeats=n_repeats, random_state=42)
-    return (pd.DataFrame({"feature": FEATURES, "importance": r.importances_mean, "std": r.importances_std})
-            .sort_values("importance", ascending=False).reset_index(drop=True))
+    r = permutation_importance(model, X_test[FEATURES], y_test, scoring="roc_auc", n_repeats=n_repeats, random_state=42)
+    return (
+        pd.DataFrame({"feature": FEATURES, "importance": r.importances_mean, "std": r.importances_std})
+        .sort_values("importance", ascending=False)
+        .reset_index(drop=True)
+    )
 
 
 def reference_values(df: pd.DataFrame) -> dict:
@@ -63,6 +66,7 @@ def recommend(row) -> list[str]:
 
 def main():
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 

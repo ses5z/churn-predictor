@@ -1,12 +1,19 @@
 """Metrics and the business-cost threshold."""
+
 import numpy as np
-from sklearn.metrics import (average_precision_score, confusion_matrix, f1_score,
-                             precision_score, recall_score, roc_auc_score)
+from sklearn.metrics import (
+    average_precision_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 
 # Business assumptions (all in TL, editable in the app):
-LOSS_PER_CHURNER = 3000.0   # revenue lost when a customer leaves
-CAMPAIGN_COST = 300.0       # cost of one retention offer
-SUCCESS_RATE = 0.40         # share of targeted churners we manage to keep
+LOSS_PER_CHURNER = 3000.0  # revenue lost when a customer leaves
+CAMPAIGN_COST = 300.0  # cost of one retention offer
+SUCCESS_RATE = 0.40  # share of targeted churners we manage to keep
 
 
 def metrics_at(y, proba, threshold: float) -> dict:
@@ -17,7 +24,10 @@ def metrics_at(y, proba, threshold: float) -> dict:
         "precision": float(precision_score(y, pred, zero_division=0)),
         "recall": float(recall_score(y, pred)),
         "f1": float(f1_score(y, pred)),
-        "tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp),
+        "tn": int(tn),
+        "fp": int(fp),
+        "fn": int(fn),
+        "tp": int(tp),
     }
 
 

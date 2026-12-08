@@ -1,13 +1,27 @@
 """Column definitions and the preprocessing step (kept inside the Pipeline
 so scaling/encoding is learned from training data only -> no leakage)."""
+
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 NUMERIC = ["tenure", "MonthlyCharges", "TotalCharges"]
 CATEGORICAL = [
-    "gender", "SeniorCitizen", "Partner", "Dependents", "PhoneService", "MultipleLines",
-    "InternetService", "OnlineSecurity", "OnlineBackup", "DeviceProtection", "TechSupport",
-    "StreamingTV", "StreamingMovies", "Contract", "PaperlessBilling", "PaymentMethod",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
 ]
 FEATURES = NUMERIC + CATEGORICAL
 

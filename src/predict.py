@@ -1,4 +1,5 @@
 """Load the saved model and score customers."""
+
 import json
 
 import joblib

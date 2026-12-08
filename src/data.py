@@ -1,4 +1,5 @@
 """Load and clean the IBM Telco Customer Churn data."""
+
 from pathlib import Path
 
 import pandas as pd
@@ -20,7 +21,9 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = df.copy()
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce").fillna(0.0)
-    df["SeniorCitizen"] = df["SeniorCitizen"].map({0: "No", 1: "Yes", "0": "No", "1": "Yes"}).fillna(df["SeniorCitizen"])
+    df["SeniorCitizen"] = (
+        df["SeniorCitizen"].map({0: "No", 1: "Yes", "0": "No", "1": "Yes"}).fillna(df["SeniorCitizen"])
+    )
     if "Churn" in df.columns:
         df["Churn"] = df["Churn"].map({"Yes": 1, "No": 0, 1: 1, 0: 0})
     if "customerID" in df.columns:
