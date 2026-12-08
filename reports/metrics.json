@@ -1,0 +1,58 @@
+{
+  "best_model": "Gradient Boosting",
+  "cv_comparison": {
+    "Logistic Regression": {
+      "roc_auc": 0.845993938597194,
+      "average_precision": 0.6600746832510516,
+      "precision": 0.5169119624638944,
+      "recall": 0.8013377926421403,
+      "f1": 0.6282495532217147
+    },
+    "Random Forest": {
+      "roc_auc": 0.8455251448012311,
+      "average_precision": 0.6537660387359822,
+      "precision": 0.5401170322531056,
+      "recall": 0.7625418060200668,
+      "f1": 0.6321419627383426
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.8471144461173787,
+      "average_precision": 0.6673838842019083,
+      "precision": 0.5231541094704806,
+      "recall": 0.8006688963210701,
+      "f1": 0.6327582809083202
+    }
+  },
+  "test": {
+    "roc_auc": 0.8434718024232091,
+    "pr_auc": 0.6605551413045807,
+    "threshold": 0.48,
+    "precision": 0.5058430717863105,
+    "recall": 0.8101604278074866,
+    "f1": 0.6228160328879754,
+    "tn": 739,
+    "fp": 296,
+    "fn": 71,
+    "tp": 303,
+    "default_0.5": {
+      "threshold": 0.5,
+      "precision": 0.5076400679117148,
+      "recall": 0.7994652406417112,
+      "f1": 0.6209761163032191,
+      "tn": 745,
+      "fp": 290,
+      "fn": 75,
+      "tp": 299
+    },
+    "accuracy_all_no": 0.7345635202271115,
+    "savings_tl": 183900.0
+  },
+  "assumptions": {
+    "loss_per_churner_tl": 3000.0,
+    "campaign_cost_tl": 300.0,
+    "success_rate": 0.4
+  },
+  "n_train": 5634,
+  "n_test": 1409,
+  "churn_rate": 0.2653698707936959
+}
