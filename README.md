@@ -8,7 +8,9 @@ Predicts which telecom customers will churn, explains why, and recommends retent
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange)
 ![Streamlit](https://img.shields.io/badge/streamlit-app-red)
 
-📊 **[Read the analysis](https://ses5z.github.io/churn-predictor/)** (EDA notebook as a web page)
+**[Try the live app](https://ses5z-churn-predictor.streamlit.app/)** (hosted on Streamlit Community Cloud)
+
+**[Read the analysis](https://ses5z.github.io/churn-predictor/)** (EDA notebook as a web page)
 
 | Predict a customer | Model performance |
 |---|---|
